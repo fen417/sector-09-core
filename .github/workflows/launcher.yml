@@ -1,0 +1,46 @@
+name: Publish Windows launcher
+on:
+  push:
+    tags: ['launcher-v*']
+permissions: {}
+concurrency:
+  group: sector09-launcher-release
+  cancel-in-progress: false
+jobs:
+  launcher:
+    if: github.repository == 'fen417/sector-09-core' && github.repository_id == '1500320947'
+    runs-on: windows-2025
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Build and test
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cnotmatch '^launcher-v(\d+\.\d+\.\d+)$') { throw 'Expected launcher-vX.Y.Z.' }
+          ./tools/Build-Launcher.ps1 -Version $Matches[1]
+          ./tests/ReleaseScripts.Tests.ps1
+      - name: Publish the standalone launcher on its own channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $exe = "artifacts/$tag/Sector09.Launcher.exe"
+          $checksum = "$exe.sha256"
+          $sum = (Get-FileHash -LiteralPath $exe).Hash.ToLowerInvariant()
+          if ((Get-Content -LiteralPath $checksum -Raw).Trim() -cne "$sum  Sector09.Launcher.exe") { throw 'Unexpected binary.' }
+          $releaseNotes = "Автономный лаунчер SECTOR 09 для Windows x64. Скачайте Sector09.Launcher.exe. Игра устанавливается отдельно после публикации проверенной сборки. SHA-256 — $sum"
+          gh release create $tag --repo fen417/sector-09-core --verify-tag --prerelease --latest=false --title "SECTOR 09 Launcher $($tag.Substring(10))" --notes $releaseNotes $exe $checksum
+          if ($LASTEXITCODE) { throw 'Check for an existing release before retrying.' }
+          $result = gh api "repos/fen417/sector-09-core/releases/tags/$tag" | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$result.prerelease -or $result.draft -or $result.assets.Count -ne 2) { throw 'Unexpected launcher release.' }
+          $binary = @($result.assets | Where-Object name -CEQ 'Sector09.Launcher.exe')
+          if ($binary.Count -ne 1 -or $binary[0].digest -ne "sha256:$sum") { throw 'Remote checksum mismatch.' }

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.ps1 text eol=crlf
+src/Launcher/Assets/*.txt -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

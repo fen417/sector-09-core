@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Sector09.ReleaseTool</AssemblyName>
+    <RootNamespace>Sector09.Distribution</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\Core.csproj" />
+    <InternalsVisibleTo Include="Sector09.Tests" />
+  </ItemGroup>
+</Project>

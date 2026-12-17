@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Sector09.Tests</AssemblyName>
+    <RootNamespace>Sector09.Tests</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Launcher\Launcher.csproj" />
+    <ProjectReference Include="..\..\tools\ReleaseTool\ReleaseTool.csproj" />
+    <ProjectReference Include="..\PlayerProbe\PlayerProbe.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="CopyTestPlayer" AfterTargets="Build">
+    <ItemGroup>
+      <Probe Include="..\PlayerProbe\bin\$(Configuration)\net10.0\Sector09.PlayerProbe.*" Exclude="**\*.pdb" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Probe)" DestinationFolder="$(OutDir)probe" />
+  </Target>
+</Project>

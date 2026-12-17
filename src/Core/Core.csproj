@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Sector09.Core</AssemblyName>
+    <RootNamespace>Sector09</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sector09.Tests" />
+  </ItemGroup>
+</Project>

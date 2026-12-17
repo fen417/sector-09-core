@@ -1,0 +1,175 @@
+<Window x:Class="Sector09.Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SECTOR 09" Icon="Assets/Sector09.ico" Width="1160" Height="684"
+    WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+    Background="#0D141A" Foreground="{StaticResource Paper}" PreviewKeyDown="OnKey"
+    TextOptions.TextFormattingMode="Ideal" FontFamily="Segoe UI" Language="ru-RU"
+    Closing="OnClosing">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Viewbox x:Name="View" Stretch="Uniform">
+    <Grid x:Name="CanvasRoot" Width="1160" Height="684" Background="#0D141A" ClipToBounds="True">
+      <Image Source="Assets/Campaign.jpg" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <Rectangle IsHitTestVisible="False">
+        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="#80131B21" Offset="0"/><GradientStop Color="#00111820" Offset=".55"/>
+        </LinearGradientBrush></Rectangle.Fill>
+      </Rectangle>
+      <Rectangle IsHitTestVisible="False">
+        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Color="#B5091017" Offset="0"/><GradientStop Color="#00081017" Offset=".21"/>
+          <GradientStop Color="#00081017" Offset=".54"/><GradientStop Color="#40081119" Offset=".72"/>
+          <GradientStop Color="#EF0A1118" Offset=".90"/><GradientStop Color="#FF0A1118" Offset="1"/>
+        </LinearGradientBrush></Rectangle.Fill>
+      </Rectangle>
+      <Grid x:Name="Home">
+        <Grid VerticalAlignment="Top" Height="78" MouseLeftButtonDown="Drag" Background="Transparent">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="44,0,0,0">
+            <Viewbox Width="34" Height="34">
+              <Canvas Width="32" Height="32">
+                <Path Fill="{StaticResource Accent}" Data="M16 0 L30 8 V24 L16 32 L2 24 V8 Z"/>
+                <Path Fill="{StaticResource Ink}" Data="M12 9 H24 L21 13 H13 L12 14.5 H24 V18 L20 23 H8 L11 19 H19 L20 17.5 H8 V14 Z"/>
+              </Canvas>
+            </Viewbox>
+            <Rectangle Width="1" Height="22" Fill="#48FFFFFF" Margin="24,0,19,0"/>
+            <Grid>
+              <TextBlock Text="Игра" Margin="12,8" FontWeight="SemiBold" FontSize="16"/>
+              <Border Background="{StaticResource Accent}" Height="2" Width="26" CornerRadius="1" VerticalAlignment="Bottom" Margin="0,0,0,-3"/>
+            </Grid>
+            <Button x:Name="NewsButton" Margin="14,0,0,0" FontSize="16" Foreground="#E3E7ED" Content="Обновления" Click="ShowNews"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,20,0">
+            <Ellipse x:Name="Signal" Width="7" Height="7" Fill="{StaticResource Soft}" VerticalAlignment="Center"/>
+            <TextBlock x:Name="NetworkLabel" Style="{StaticResource Hint}" Margin="9,0,15,1" VerticalAlignment="Center" Text="Проверка связи"/>
+            <Button x:Name="RefreshButton" Style="{StaticResource IconButton}" ToolTip="Проверить обновления (F5)" AutomationProperties.Name="Проверить обновления" Click="Refresh" ><Path Style="{StaticResource LineIcon}" Data="{StaticResource RefreshIcon}"/></Button>
+            <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" ToolTip="Настройки" AutomationProperties.Name="Настройки" Click="ShowSettings" ><Path Style="{StaticResource LineIcon}" Data="{StaticResource GearIcon}" Width="19" Height="19"/></Button>
+            <Rectangle Width="1" Height="20" Fill="#48FFFFFF" Margin="10,0"/>
+            <Button Style="{StaticResource IconButton}" ToolTip="Свернуть" AutomationProperties.Name="Свернуть" Click="Minimize" ><Path Stroke="{StaticResource Paper}" StrokeThickness="1.4" Data="M0 0 H13"/></Button>
+            <Button Style="{StaticResource IconButton}" ToolTip="Закрыть" AutomationProperties.Name="Закрыть" Click="Exit" ><Path Style="{StaticResource LineIcon}" Data="{StaticResource CloseIcon}" Width="14" Height="14"/></Button>
+          </StackPanel>
+        </Grid>
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="58,183,0,0">
+          <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+            <Path Data="M0,12 L5,0 H9 L4,12 Z M8,12 L13,0 H17 L12,12 Z M16,12 L21,0 H25 L20,12 Z" Fill="{StaticResource Accent}" VerticalAlignment="Center"/>
+            <TextBlock Text="Т А К Т И Ч Е С К И Й   Ш У Т Е Р" FontSize="12" FontWeight="SemiBold" Foreground="#E4E8EB" Margin="11,0,0,0"/>
+          </StackPanel>
+          <TextBlock FontFamily="{StaticResource Condensed}" FontWeight="Bold" FontSize="126" Margin="0,-15,0,0" TextOptions.TextRenderingMode="Grayscale"><Run Text="SECTOR"/><Run Foreground="{StaticResource Accent}" Text=" 09"/></TextBlock>
+          <StackPanel Orientation="Horizontal" Margin="5,-6,0,0">
+            <TextBlock Text="Кампания" FontSize="17" Foreground="#DDE3E7"/>
+            <Ellipse Width="4" Height="4" Fill="{StaticResource Accent}" VerticalAlignment="Center" Margin="13,3,13,0"/>
+            <TextBlock Text="Сетевая игра" FontSize="17" Foreground="#DDE3E7"/>
+          </StackPanel>
+        </StackPanel>
+        <Button x:Name="Story" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="52,0,0,153"
+            Click="ShowNews" Width="492" HorizontalContentAlignment="Left" Padding="10,10" Visibility="Collapsed">
+          <Grid Width="466">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="32"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="StoryTitle" Foreground="{StaticResource Accent}" FontWeight="SemiBold" FontSize="14"/>
+                <TextBlock x:Name="StoryDate" Style="{StaticResource Hint}" Margin="18,1,0,0"/>
+              </StackPanel>
+              <TextBlock x:Name="StoryText" TextWrapping="Wrap" MaxHeight="46" LineHeight="22" TextTrimming="CharacterEllipsis" Margin="0,6,0,0"/>
+            </StackPanel>
+            <Path Grid.Column="1" Data="M0 0 L6 6 L0 12" Style="{StaticResource LineIcon}" HorizontalAlignment="Right" Width="9" Height="15"/>
+          </Grid>
+        </Button>
+        <Border Margin="44,0,44,0" Height="142" BorderThickness="0,1,0,0" BorderBrush="#36FFFFFF" VerticalAlignment="Bottom">
+          <Grid Margin="16,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="296"/></Grid.ColumnDefinitions>
+            <Grid VerticalAlignment="Center" Margin="0,0,28,0">
+              <StackPanel x:Name="Details">
+                <TextBlock x:Name="Status" FontSize="20" FontWeight="SemiBold" Text="Проверяем обновления" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock x:Name="Detail" Style="{StaticResource Hint}" FontSize="14" TextWrapping="Wrap" MaxHeight="40" Margin="0,5,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                  <TextBlock Style="{StaticResource Hint}" Text="На компьютере" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="LocalVersion" Text="—" Margin="9,0,0,0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <Rectangle Fill="#50FFFFFF" Width="1" Height="13" Margin="16,0"/>
+                  <TextBlock Style="{StaticResource Hint}" Text="Доступна" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="RemoteVersion" Text="—" FontSize="14" FontWeight="SemiBold" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                  <Rectangle Fill="#50FFFFFF" Width="1" Height="13" Margin="16,0,12,0"/>
+                  <Button x:Name="FolderButton" Click="OpenStorage" Padding="4,3" HorizontalContentAlignment="Left" MaxWidth="315">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Style="{StaticResource LineIcon}" Data="{StaticResource FolderIcon}" Width="16" Height="15" Stroke="{StaticResource Accent}" Margin="0,1,8,0"/>
+                      <TextBlock x:Name="FolderText" Text="Папка игры" FontSize="13" TextTrimming="CharacterEllipsis" MaxWidth="275"/>
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+              <StackPanel x:Name="Busy" Visibility="Collapsed">
+                <DockPanel>
+                  <TextBlock x:Name="Percentage" DockPanel.Dock="Right" FontWeight="SemiBold" FontSize="19" Foreground="{StaticResource Accent}"/>
+                  <TextBlock x:Name="TransferTitle" FontSize="19" FontWeight="SemiBold"/>
+                </DockPanel>
+                <ProgressBar x:Name="Bar" Value="0" Maximum="100" Height="6" Margin="0,14,0,11" BorderThickness="0" Background="#38FFFFFF" Foreground="{StaticResource Accent}">
+                  <ProgressBar.Template>
+                    <ControlTemplate TargetType="ProgressBar">
+                      <Grid x:Name="PART_Track">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
+                        <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="3" HorizontalAlignment="Left"/>
+                      </Grid>
+                    </ControlTemplate>
+                  </ProgressBar.Template>
+                </ProgressBar>
+                <TextBlock x:Name="TransferDetail" Style="{StaticResource Hint}" FontSize="14"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+              <Button x:Name="MainAction" Click="PrimaryClick" Style="{StaticResource Primary}">
+                <StackPanel Orientation="Horizontal">
+                  <Path x:Name="ActionIcon" Style="{StaticResource LineIcon}" Stroke="{StaticResource Ink}" Width="21" Height="21" StrokeThickness="2" Margin="0,2,12,0"/>
+                  <TextBlock x:Name="ActionLabel" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="PlayCurrent" Click="PlayExisting" Visibility="Collapsed" Padding="9,4" Margin="0,7,0,0" FontSize="13" Foreground="{StaticResource Soft}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <Grid x:Name="Overlay" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+        <Border Background="#9C050A10" MouseDown="CloseShade"/>
+        <Border Width="496" HorizontalAlignment="Right" Background="#FC121C26" BorderBrush="#30FFFFFF" BorderThickness="1,0,0,0" Padding="36,28">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel>
+              <Button x:Name="Back" DockPanel.Dock="Right" Style="{StaticResource IconButton}" ToolTip="Закрыть (Esc)" AutomationProperties.Name="Закрыть панель" Click="ClosePanel"><Path Style="{StaticResource LineIcon}" Data="{StaticResource CloseIcon}" Width="14" Height="14"/></Button>
+              <TextBlock x:Name="PanelTitle" VerticalAlignment="Center" FontSize="26" FontWeight="SemiBold"/>
+            </DockPanel>
+            <ScrollViewer x:Name="Notes" Grid.Row="1" Margin="0,18,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+              <StackPanel x:Name="NewsList" Margin="0,0,16,0"/>
+            </ScrollViewer>
+            <StackPanel x:Name="Storage" Grid.Row="1" Margin="0,22,0,0">
+              <TextBlock x:Name="PathCaption" Style="{StaticResource Caption}" Text="ПАПКА ИГРЫ"/>
+              <TextBlock x:Name="PathText" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="64" Margin="0,8,0,13" FontSize="16"/>
+              <Button x:Name="Browse" Click="BrowseFolder" Style="{StaticResource Secondary}" Content="Выбрать другую папку"/>
+              <TextBlock x:Name="Space" TextWrapping="Wrap" Style="{StaticResource Hint}" FontSize="14" LineHeight="22" Margin="0,13,0,0"/>
+              <TextBlock x:Name="StorageWarning" TextWrapping="Wrap" Foreground="{StaticResource Accent}" FontSize="14" Margin="0,12,0,0" MaxHeight="44" TextTrimming="CharacterEllipsis"/>
+              <StackPanel x:Name="InstallPanel">
+                <TextBlock x:Name="ConfirmInfo" TextWrapping="Wrap" Style="{StaticResource Hint}" FontSize="14" LineHeight="22" Margin="0,10,0,25"/>
+                <Button x:Name="ConfirmInstall" Click="StartInstall" Style="{StaticResource Primary}" Width="420">
+                  <TextBlock x:Name="ConfirmText" Foreground="{StaticResource Ink}" FontSize="19" FontWeight="SemiBold" Text="Установить"/>
+                </Button>
+              </StackPanel>
+              <StackPanel x:Name="Maintenance">
+                <Button x:Name="Verify" Content="Проверить файлы" Style="{StaticResource Secondary}" Click="CheckFiles" Margin="0,6,0,0"/>
+                <Button x:Name="Repair" Content="Восстановить игру" Style="{StaticResource Secondary}" Click="Reinstall" Margin="0,10,0,0"/>
+                <Button x:Name="Rollback" Style="{StaticResource Secondary}" Click="RestorePrevious" Margin="0,10,0,0"/>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="About" Grid.Row="1" VerticalAlignment="Bottom">
+              <Rectangle Height="1" Fill="#28FFFFFF" Margin="0,0,0,15"/>
+              <DockPanel>
+                <Button DockPanel.Dock="Right" x:Name="Licenses" Content="Лицензии" Padding="8,2" Click="ShowLicenses" ToolTip="Лицензии компонентов"/>
+                <TextBlock x:Name="AppVersion" Style="{StaticResource Hint}" VerticalAlignment="Center"/>
+              </DockPanel>
+              <TextBlock Text="fen417/sector-09-core  ·  GitHub Releases" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Window>

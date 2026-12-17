@@ -1,0 +1,44 @@
+name: Publish reviewed Windows game
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Reviewed game version X.Y.Z'
+        required: true
+        type: string
+      manifest_sha256:
+        description: 'SHA-256 of the locally reviewed sector09-win-x64.json'
+        required: true
+        type: string
+      publish:
+        description: 'I reviewed distribution rights, all files, scenes and the game smoke test. Publish the draft as latest.'
+        type: boolean
+        required: true
+        default: false
+permissions: {}
+concurrency:
+  group: sector09-game-release
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    if: github.repository == 'fen417/sector-09-core' && github.repository_id == '1500320947' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Check all draft digests and optionally promote the reviewed version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          MANIFEST_SHA: ${{ inputs.manifest_sha256 }}
+          PUBLISH: ${{ inputs.publish }}
+        shell: pwsh
+        run: |
+          ./tools/Publish-Game.ps1 -Version $env:VERSION -ManifestSha256 $env:MANIFEST_SHA -Publish:($env:PUBLISH -eq 'true')
